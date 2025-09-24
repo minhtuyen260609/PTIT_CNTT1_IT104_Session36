@@ -1,21 +1,21 @@
-import { Checkbox, Chip, IconButton } from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
-
-import React from 'react';
+import { Checkbox, Chip, IconButton } from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
+import React from "react";
 
 interface TaskItemProps {
   id: string;
   title: string;
   completed: boolean;
-  priority: 'low' | 'medium' | 'high';
+  priority: "low" | "medium" | "high";
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
+  onEdit: (id: string) => void; // ✅ thêm vào props
 }
 
 const priorityColor = {
-  low: 'success',
-  medium: 'warning',
-  high: 'error',
+  low: "success",
+  medium: "warning",
+  high: "error",
 } as const;
 
 const TaskItem: React.FC<TaskItemProps> = ({
@@ -25,12 +25,13 @@ const TaskItem: React.FC<TaskItemProps> = ({
   priority,
   onToggle,
   onDelete,
+  onEdit,
 }) => {
   return (
     <div className="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm mb-2">
       <div className="flex items-center gap-3">
         <Checkbox checked={completed} onChange={() => onToggle(id)} />
-        <span className={`text-sm ${completed ? 'line-through text-gray-400' : ''}`}>
+        <span className={`text-sm ${completed ? "line-through text-gray-400" : ""}`}>
           {title}
         </span>
         <Chip
@@ -44,7 +45,7 @@ const TaskItem: React.FC<TaskItemProps> = ({
         <IconButton onClick={() => onDelete(id)} color="error">
           <Delete />
         </IconButton>
-        <IconButton color="primary">
+        <IconButton onClick={() => onEdit(id)} color="primary">
           <Edit />
         </IconButton>
       </div>
